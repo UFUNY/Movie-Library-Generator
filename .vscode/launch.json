@@ -1,0 +1,33 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "Run Interactive Browser",
+      "type": "debugpy",
+      "request": "launch",
+  "python": "${workspaceFolder}/.venv/bin/python",
+      "program": "${workspaceFolder}/cli.py",
+      "args": ["--interactive", "--snapshot", "movies_snapshot.json"],
+      "console": "integratedTerminal",
+      "justMyCode": true,
+      "env": {
+        // Set your key here if you want to ingest during the session
+        // "TMDB_API_KEY": "YOUR_KEY"
+      }
+    },
+    {
+      "name": "Ingest (build snapshot)",
+      "type": "debugpy",
+      "request": "launch",
+  "python": "${workspaceFolder}/.venv/bin/python",
+      "program": "${workspaceFolder}/cli.py",
+      "args": ["--ingest", "--target", "600", "--snapshot", "movies_snapshot.json"],
+      "console": "integratedTerminal",
+      "justMyCode": true,
+      "env": {
+        // Set your API key here before running
+        // "TMDB_API_KEY": "YOUR_KEY"
+      }
+    }
+  ]
+}
